@@ -8,6 +8,7 @@ Eigenaar: Dave (daven68). Communiceer in het **Nederlands**. Dave heeft zelf all
 - Flow-kaarten: `drivers/dewarmte/driver.flow.compose.json`. Eigen capabilities: `.homeycompose/capabilities/`. `app.json` wordt door de Homey CLI gegenereerd uit de compose-bestanden.
 - Widgets: `widgets/heat-pump/` (overzicht, bewust ongewijzigd laten) en `widgets/today/` ("Warmtepomp COP", periode-instelling dag/week/maand/jaar).
 - Diagnosepagina: `settings/` + `api.js`. Rapporten van gebruikers komen binnen op dewarmtetest@icloud.com.
+- Status, afspraken met gebruikers en ideeën staan in `CLAUDE.local.md` (alleen lokaal, niet in git).
 
 ## Controleren na elke wijziging
 - `npx tsc --noEmit` en `npm run lint` moeten schoon zijn.
@@ -36,16 +37,6 @@ Eigenaar: Dave (daven68). Communiceer in het **Nederlands**. Dave heeft zelf all
 - Bron: de code van mydewarmte.com (`main.dart.js`, Flutter). De Home Assistant-integratie gebruikt de Insights-API niet.
 
 ## Pomp T
-- Statusvelden (rapport Wilco, juli 2026): `top_boiler_temp`, `bottom_boiler_temp`, `is_on`, `heat_input/output`, `electricity_consumption`, `water_flow`, `gas_boiler`, `errors`, `is_connected`. Geen `state`, `fault_code`, `is_element_on`.
-- Voor warmwater/legionella/boost is eerst een diagnoserapport v2 van een Pomp T-gebruiker nodig (issue #1, Wilco: Pomp AO + Pomp T op één account).
+- Statusvelden (rapport van een Pomp T-gebruiker, juli 2026): `top_boiler_temp`, `bottom_boiler_temp`, `is_on`, `heat_input/output`, `electricity_consumption`, `water_flow`, `gas_boiler`, `errors`, `is_connected`. Geen `state`, `fault_code`, `is_element_on`.
+- Voor warmwater/legionella/boost is eerst een diagnoserapport v2 van een Pomp T-gebruiker nodig (zie issue #1).
 - Mogelijk staat het DeWarmte Element bij sommige klanten als apart product in `/customer/products/` (producttype "element"); dan behandelt de app het nu als warmtepomp.
-
-## Status (november 2026)
-- 1.2.9 wacht op goedkeuring door Athom; 1.3.0 is klaar maar wordt pas gepubliceerd na die goedkeuring. Nieuwe wijzigingen tot dan onder 1.3.0.
-- Plan: zodra Athom 1.2.9 goedkeurt, meteen 1.3.0 publiceren (pas na akkoord van Dave). 1.3.0 staat al op Daves Homey (homey app install, 20 nov 2026).
-- Na publicatie 1.3.0:
-  - Wilco, issue #1: excuus voor de late reactie en 3 nieuwe rapporten vragen.
-  - Ronald, issue #2: status koelen zit erin; vragen om een diagnoserapport v2 terwijl de pomp koelt (om te bevestigen dat `state` dan `cooling` is).
-  - Michiel, issue #3: iconen zitten erin, forken is niet meer nodig.
-- John is al per mail geïnformeerd over de herstelde cv-ketelmelding (issue #4).
-- Ideeën: stooklijn alleen tonen; Pomp T-warmwatergegevens; boost/stooklijn bedienen pas na overleg.
