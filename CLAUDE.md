@@ -38,11 +38,11 @@ Eigenaar: Dave (daven68). Communiceer in het **Nederlands**. Dave heeft zelf all
 - Instellingen lezen: `GET /customer/products/{id}/settings/` (bevat o.a. stooklijn; voor Pomp T vermoedelijk `setpoint`, `warm_water_is_scheduled`, `warm_water_ranges`, `legionella_protection_day/_time`, `has_element`, `advanced_boost_mode_control`).
 - Bron: de code van mydewarmte.com (`main.dart.js`, Flutter). De Home Assistant-integratie gebruikt de Insights-API niet.
 
-## Pomp MP met DeWarmte Element (Marc, nov 2026)
+## Pomp MP met DeWarmte Element (rapport van een Pomp MP-gebruiker, nov 2026)
 - `status.electricity_consumption` is alleen de compressor. `status.electric_backup_usage` blijft 0 terwijl het Element draait; een live-vermogen van het Element bestaat niet in de API. Aan/uit staat alleen in `tb-status.is_element_on`.
 - Het Element staat ook als apart product `MPE` in `/customer/products/` (lege status, Insights geeft HTTP 400).
 - Daarom: Element-kWh per uur uit Insights in `meter_power` en `measure_backup_today`; `measure_power` blijft alleen de compressor (geen schattingen).
-- Oorzaak bevestigd door DeWarmte support (mail aan Marc, dec 2026): bij een Pomp MP rekent de backend het Element-vermogen om alsof het in watt binnenkomt, terwijl het al kW is (2,9 kW wordt 0,0). Daardoor missen `electric_backup_usage`, `electricity_consumption` en `heat_output` in de status het Element zolang het aanstaat. Een fix is gepland, zonder datum. Insights `electric_backup_usage_sum` klopt wel (zelfde bron als "Internal heater usage" in hun app).
+- Oorzaak bevestigd door DeWarmte support (dec 2026, zie PR #5): bij een Pomp MP rekent de backend het Element-vermogen om alsof het in watt binnenkomt, terwijl het al kW is (2,9 kW wordt 0,0). Daardoor missen `electric_backup_usage`, `electricity_consumption` en `heat_output` in de status het Element zolang het aanstaat. Een fix is gepland, zonder datum. Insights `electric_backup_usage_sum` klopt wel (zelfde bron als "Internal heater usage" in hun app).
 - Na die fix zit het Element vermoedelijk in `electricity_consumption`. De app ziet dat aan `status.electric_backup_usage > 0`, zet store `liveBackupPower` en stopt dan voorgoed met Element-kWh uit Insights optellen bij `meter_power` (anders dubbel in Homey Energy). Daarna nagaan of `electricity_sum`/`cop` in Insights ook veranderen.
 - Nog open bij DeWarmte: missen de Pomp AO en Pomp T met Element het verbruik ook in `electricity_consumption`? Zo nee, dan blijft optellen uit Insights alleen voor de MP.
 
